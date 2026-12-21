@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kato Expeditions · Mt. Fuji</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#121212;--noite2:#1b1b1b;--creme:#F7F4EE;--ver:#E3342B;--ver2:#C8261C;--tx2:#5d5d5d;--linha:#e6ddcd;--bg:#F8F4EC;
+--disp:"Cormorant Garamond",Georgia,serif;--sans:Montserrat,"Noto Sans KR","Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:#1b1b1b;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* topo */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;transition:background .3s}
+header.solid{background:rgba(18,18,18,.92);backdrop-filter:blur(8px)}
+header .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:2px;font-size:14px}
+header .logo img{height:40px}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:99px;padding:4px}
+.langs button{border:0;background:none;color:#fff;font:600 12.5px var(--sans);padding:6px 10px;border-radius:99px;cursor:pointer}
+.langs button.on{background:var(--ver);}
+
+/* hero com montanhas em camadas */
+#hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:linear-gradient(180deg,#0d1424 0%,#2b2f4a 38%,#b35a3c 66%,#f0a36a 78%,#f6d2a2 100%);color:#fff}
+.sol{position:absolute;left:50%;top:52%;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,#fff3d6 0,#ffc27a 45%,rgba(255,150,80,0) 70%);filter:blur(2px);animation:nasce 6s ease-out forwards}
+@keyframes nasce{from{transform:translateY(120px);opacity:.3}to{transform:translateY(0);opacity:1}}
+.estrelas{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 15%,#fff,transparent),radial-gradient(1px 1px at 70% 10%,#fff,transparent),radial-gradient(1px 1px at 40% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 30%,#fff,transparent),radial-gradient(1px 1px at 10% 35%,#fff,transparent),radial-gradient(1px 1px at 55% 8%,#fff,transparent);opacity:.7;animation:pisca 4s ease-in-out infinite alternate}
+@keyframes pisca{to{opacity:.25}}
+.camada{position:absolute;left:-5%;width:110%;bottom:0;will-change:transform}
+.camada svg{width:100%;display:block}
+.c1 svg{height:42vh}.c2 svg{height:28vh}.c3 svg{height:16vh}
+.nuvem{position:absolute;height:60px;border-radius:99px;background:rgba(255,255,255,.55);filter:blur(14px);animation:vento linear infinite}
+@keyframes vento{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.hero-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:19vh 20px 0;z-index:5}
+.hero-txt .alt{font-weight:800;letter-spacing:6px;font-size:13px;color:#ffd9b0}
+.hero-txt h1{font-family:var(--disp);font-weight:600;font-size:clamp(46px,8vw,96px);line-height:1;margin:14px 0;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero-txt h1 em{color:#ffb38a}
+.hero-txt p{max-width:620px;font-size:17px;color:#fbe9da}
+.btn{display:inline-block;background:var(--ver);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:99px;margin-top:26px;box-shadow:0 10px 30px rgba(227,52,43,.4);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:6;color:#fff;font-size:12px;letter-spacing:3px;opacity:.8;animation:sobe 2s ease-in-out infinite}
+@keyframes sobe{50%{transform:translate(-50%,-6px)}}
+
+section{padding:96px 0}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ver2);margin-bottom:10px}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(36px,5vw,58px);line-height:1.05;margin-bottom:16px}
+h2 em{color:var(--ver2)}
+.sub{color:var(--tx2);font-size:17px;max-width:680px}
+.escuro{background:var(--noite);color:var(--creme)}
+.escuro .sub{color:#cfc8bb}.escuro h2 em,.escuro .eyebrow{color:var(--ver)}
+
+.rev{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.rev.on{opacity:1;transform:none}
+
+/* segurança */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:820px){.pilares{grid-template-columns:1fr}}
+.pilar{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:26px}
+.pilar .ic{font-size:30px}
+.pilar b{display:block;font-family:var(--disp);font-size:28px;margin:8px 0 6px}
+.pilar p{color:var(--tx2);font-size:15px}
+
+/* altitude */
+#altitude .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){#altitude .grid{grid-template-columns:1fr}}
+.perfil{background:var(--noite2);border-radius:20px;padding:24px}
+.perfil svg{width:100%;height:auto}
+.perfil .linha{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 3s ease}
+.perfil.on .linha{stroke-dashoffset:0}
+.contador{font-family:var(--disp);font-size:clamp(64px,9vw,110px);font-weight:700;color:var(--ver);line-height:1}
+.contador small{font-size:.35em;color:#cfc8bb}
+.dados{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap}
+.dados div b{display:block;font-size:22px;color:#fff}
+.dados div span{font-size:13px;color:#a99f8e}
+
+/* pacotes */
+.pacotes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+@media(max-width:820px){.pacotes{grid-template-columns:1fr}}
+.pac{position:relative;border-radius:20px;overflow:hidden;min-height:420px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.pac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.pac:hover img{transform:scale(1.06)}
+.pac::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.88))}
+.pac .in{position:relative;z-index:2;padding:26px}
+.pac .tag{display:inline-block;background:var(--ver);font-size:11px;font-weight:800;letter-spacing:1.5px;padding:5px 11px;border-radius:99px;text-transform:uppercase}
+.pac h3{font-family:var(--disp);font-size:36px;font-weight:600;margin:10px 0 6px;line-height:1.05}
+.pac p{font-size:14.5px;color:#eee}
+.pac ul{list-style:none;margin-top:10px;font-size:13.5px;color:#ddd}
+.pac li::before{content:"✓ ";color:#ff8a7f;font-weight:800}
+.pac .preco{margin-top:12px;font-weight:700;font-size:14px;color:#ffd9b0}
+
+/* depoimentos */
+.revs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+@media(max-width:900px){.revs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.revs{grid-template-columns:1fr}}
+.rv{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:20px}
+.rv .st{color:var(--ver);letter-spacing:3px}
+.rv q{display:block;font-family:var(--disp);font-size:22px;font-style:italic;line-height:1.2;margin:8px 0}
+.rv small{color:var(--tx2)}
+.nota5{display:flex;align-items:center;gap:14px;margin-top:20px}
+.nota5 b{font-family:var(--disp);font-size:56px;color:var(--ver2);line-height:1}
+
+/* galeria em movimento */
+.faixa{overflow:hidden;padding:10px 0}
+.trilho{display:flex;gap:14px;width:max-content;animation:desliza 50s linear infinite}
+.trilho img{height:300px;width:auto;border-radius:14px;object-fit:cover}
+@keyframes desliza{to{transform:translateX(-50%)}}
+
+/* idiomas */
+.idiomas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.idiomas span{background:var(--noite2);border:1px solid #333;border-radius:99px;padding:8px 14px;font-size:14px}
+
+/* reserva */
+form{background:#fff;color:#1b1b1b;border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:700px){form{grid-template-columns:1fr}}
+form label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}
+form input,form select,form textarea{font:15px var(--sans);padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fcfaf6}
+form .full{grid-column:1/-1}
+form button{grid-column:1/-1;border:0;background:var(--ver);color:#fff;font:700 16px var(--sans);padding:16px;border-radius:99px;cursor:pointer}
+.ok{display:none;grid-column:1/-1;background:#e7f4ea;color:#1f5f39;border-radius:10px;padding:14px;font-weight:600}
+
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin-top:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--tx2);margin-top:8px;font-size:15px}
+
+footer{background:#0b0b0b;color:#a99f8e;padding:40px 0;font-size:13px;text-align:center}
+footer img{height:70px;margin:0 auto 12px}
+.demo{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--ver2);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;opacity:.9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo"></div>
+
+<header id="topo">
+  <a class="logo" href="#hero"><img src="logo-negativo.png" alt="Kato Expeditions"></a>
+  <div class="langs" id="langs">
+    <button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="ko">한국어</button><button data-l="zh">中文</button>
+  </div>
+</header>
+
+<section id="hero" style="padding:0">
+  <div class="estrelas"></div>
+  <div class="sol"></div>
+  <div class="nuvem" style="top:30%;width:320px;animation-duration:70s"></div>
+  <div class="nuvem" style="top:46%;width:220px;animation-duration:55s;animation-delay:-20s"></div>
+  <div class="camada c1" data-v="0.15">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="none"><path fill="#3b3550" d="M0 520 L0 360 L220 300 L420 340 L620 250 L720 120 L760 96 L800 120 L900 250 L1100 320 L1300 280 L1440 330 L1440 520Z"/><path fill="#f3eef3" d="M720 120 L760 96 L800 120 L784 150 L770 138 L756 156 L742 140 L730 152Z"/></svg>
+  </div>
+  <div class="camada c2" data-v="0.3">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="#24202f" d="M0 400 L0 250 L160 210 L330 260 L520 190 L700 250 L880 200 L1080 260 L1260 210 L1440 240 L1440 400Z"/></svg>
+  </div>
+  <div class="camada c3" data-v="0.5">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="none"><path fill="#121212" d="M0 260 L0 170 L200 130 L380 180 L560 140 L760 190 L960 140 L1160 185 L1320 150 L1440 170 L1440 260Z"/></svg>
+  </div>
+  <div class="hero-txt">
+    <span class="alt">MT. FUJI · 3.776 M</span>
+    <h1 data-t="h1"></h1>
+    <p data-t="hero_p"></p>
+    <a class="btn" href="#reserva" data-t="cta"></a>
+  </div>
+  <div class="scroll">▼</div>
+</section>
+
+<section>
+  <div class="wrap rev">
+    <p class="eyebrow" data-t="seg_eb"></p>
+    <h2 data-t="seg_h"></h2>
+    <p class="sub" data-t="seg_p"></p>
+    <div class="pilares">
+      <div class="pilar"><div class="ic">🧭</div><b data-t="p1"></b><p data-t="p1t"></p></div>
+      <div class="pilar"><div class="ic">🫶</div><b data-t="p2"></b><p data-t="p2t"></p></div>
+      <div class="pilar"><div class="ic">🛡️</div><b data-t="p3"></b><p data-t="p3t"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="escuro" id="altitude">
+  <div class="wrap grid">
+    <div class="rev">
+      <p class="eyebrow" data-t="alt_eb"></p>
+      <div class="contador"><span id="cont">2305</span><small> m</small></div>
+      <p class="sub" style="margin-top:14px" data-t="alt_p"></p>
+      <div class="dados">
+        <div><b>2.305 m</b><span data-t="d1"></span></div>
+        <div><b>+1.471 m</b><span data-t="d2"></span></div>
+        <div><b>3.776 m</b><span data-t="d3"></span></div>
+      </div>
+    </div>
+    <div class="perfil rev" id="perfil">
+      <svg viewBox="0 0 600 300">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3342B" stop-opacity=".45"/><stop offset="1" stop-color="#E3342B" stop-opacity="0"/></linearGradient></defs>
+        <path d="M20 270 L120 240 L200 200 L280 170 L340 130 L400 100 L460 70 L520 40 L580 30 L580 290 L20 290Z" fill="url(#g)"/>
+        <path class="linha" d="M20 270 L120 240 L200 200 L280 170 L340 130 L400 100 L460 70 L520 40 L580 30" fill="none" stroke="#E3342B" stroke-width="4" stroke-linejoin="round"/>
+        <g fill="#cfc8bb" font-family="Montserrat" font-size="13"><text x="20" y="262">5º · 2.305 m</text><text x="250" y="160">7º–8º</text><text x="470" y="22">3.776 m</text></g>
+        <circle cx="580" cy="30" r="7" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rev">
+      <p class="eyebrow" data-t="pac_eb"></p>
+      <h2 data-t="pac_h"></h2>
+    </div>
+    <div class="pacotes">
+      <article class="pac rev"><img src="cume-grupo.jpg" alt=""><div class="in"><span class="tag" data-t="k1tag"></span><h3>Fuji Summit</h3><p data-t="k1p"></p><ul><li data-t="k1a"></li><li data-t="k1b"></li><li data-t="k1c"></li></ul><div class="preco" data-t="consulta"></div></div></article>
+      <article class="pac rev"><img src="fuji-nuvens.jpg" alt=""><div class="in"><span class="tag" data-t="k2tag"></span><h3>Summit + Onsen</h3><p data-t="k2p"></p><ul><li data-t="k2a"></li><li data-t="k2b"></li><li data-t="k2c"></li></ul><div class="preco" data-t="consulta"></div></div></article>
+      <article class="pac rev"><img src="shinkansen.jpg" alt=""><div class="in"><span class="tag" data-t="k3tag"></span><h3>Fuji 360°</h3><p data-t="k3p"></p><ul><li data-t="k3a"></li><li data-t="k3b"></li></ul><div class="preco" data-t="consulta"></div></div></article>
+      <article class="pac rev"><img src="templo.jpg" alt=""><div class="in"><span class="tag" data-t="k4tag"></span><h3>Tokyo · Kyoto · Osaka</h3><p data-t="k4p"></p><ul><li data-t="k4a"></li><li data-t="k4b"></li></ul><div class="preco" data-t="consulta"></div></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="faixa"><div class="trilho">
+  <img src="nuvens.jpg" alt=""><img src="torii-neve.jpg" alt=""><img src="cume.jpg" alt=""><img src="floresta.jpg" alt=""><img src="toquio.jpg" alt=""><img src="fuji-nuvens.jpg" alt="">
+  <img src="nuvens.jpg" alt=""><img src="torii-neve.jpg" alt=""><img src="cume.jpg" alt=""><img src="floresta.jpg" alt=""><img src="toquio.jpg" alt=""><img src="fuji-nuvens.jpg" alt="">
+</div></div>
+
+<section>
+  <div class="wrap rev">
+    <p class="eyebrow" data-t="rev_eb"></p>
+    <h2 data-t="rev_h"></h2>
+    <div class="nota5"><b>5,0</b><span><span style="color:var(--ver);letter-spacing:3px">★★★★★</span><br><small data-t="rev_g"></small></span></div>
+    <div class="revs">
+      <div class="rv"><div class="st">★★★★★</div><q data-t="r1"></q><small>Fernando R.</small></div>
+      <div class="rv"><div class="st">★★★★★</div><q data-t="r2"></q><small>Márcia L.</small></div>
+      <div class="rv"><div class="st">★★★★★</div><q data-t="r3"></q><small>Bianca F.</small></div>
+      <div class="rv"><div class="st">★★★★★</div><q>Absolutely Epic Tour</q><small>Craig K.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap rev">
+    <p class="eyebrow" data-t="lang_eb"></p>
+    <h2 data-t="lang_h"></h2>
+    <p class="sub" data-t="lang_p"></p>
+    <div class="idiomas"><span>🇧🇷🇵🇹 Português</span><span>🇺🇸🇬🇧 English 🎧</span><span>🇰🇷 한국어 🎧</span><span>🇹🇼 中文 🎧</span></div>
+  </div>
+</section>
+
+<section id="reserva">
+  <div class="wrap rev">
+    <p class="eyebrow" data-t="res_eb"></p>
+    <h2 data-t="res_h"></h2>
+    <p class="sub" data-t="res_p"></p>
+    <form id="form">
+      <label><span data-t="f_nome"></span><input required></label>
+      <label><span data-t="f_pais"></span><input required></label>
+      <label><span data-t="f_contato"></span><input required></label>
+      <label><span data-t="f_pessoas"></span><input type="number" min="1" value="2"></label>
+      <label><span data-t="f_pacote"></span><select><option>Fuji Summit</option><option>Summit + Onsen</option><option>Fuji 360°</option><option>Tokyo · Kyoto · Osaka</option></select></label>
+      <label><span data-t="f_data"></span><input type="date"></label>
+      <label class="full"><span data-t="f_msg"></span><textarea rows="3"></textarea></label>
+      <button type="submit" data-t="f_btn"></button>
+      <div class="ok" id="ok" data-t="f_ok"></div>
+    </form>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap faq rev">
+    <h2 style="font-size:40px" data-t="faq_h"></h2>
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  </div>
+</section>
+
+<footer><img src="logo-negativo.png" alt=""><div>Kato Expeditions · Japan</div><div style="margin-top:6px" data-t="foot"></div></footer>
+
+<script>
+const T={
+pt:{demo:"Prévia criada pela Métis · demonstração",h1:"Suba o Fuji <em>com quem conhece cada passo.</em>",hero_p:"Expedições guiadas ao Monte Fuji e pelo Japão, no seu ritmo, com segurança e com um guia que vira amigo.",cta:"Quero subir o Fuji",
+seg_eb:"Por que a Kato",seg_h:"Segurança e uma <em>experiência verdadeira.</em>",seg_p:"O Fuji é lindo e exigente. Uma noite de subida, ar rarefeito, frio no topo. Com a Kato, você sobe acompanhado do começo ao fim.",
+p1:"Guia de verdade",p1t:"Quem já subiu muitas vezes escolhe a trilha, o horário e as paradas certas para você.",p2:"No seu ritmo",p2t:"Ninguém fica para trás. O grupo anda no passo de quem precisa.",p3:"Plano para tudo",p3t:"Briefing de segurança antes de sair, roupa certa e decisão de descer se o tempo virar.",
+alt_eb:"Da 5ª estação ao topo",alt_p:"Saindo da 5ª estação da trilha Yoshida, são 1.471 metros de subida até ver o sol nascer acima das nuvens.",d1:"5ª estação",d2:"de subida",d3:"o topo do Japão",
+pac_eb:"Expedições",pac_h:"Escolha a sua <em>aventura.</em>",k1tag:"Temporada · jul a set",k1p:"A subida guiada até o topo, com o nascer do sol lá em cima.",k1a:"Guia do começo ao fim",k1b:"Briefing de segurança",k1c:"Certificado de cume",
+k2tag:"O mais especial",k2p:"Depois da descida, descanso num ryokan parceiro com onsen privativo e vista para o Fuji.",k2a:"Subida guiada",k2b:"Táxi até o ryokan parceiro",k2c:"Reserva do hotel pelo link indicado",
+k3tag:"O ano todo",k3p:"Os melhores mirantes, lagos e cantos do Fuji, sem precisar subir.",k3a:"Roteiro personalizado",k3b:"Fotos nos melhores ângulos",
+k4tag:"Com a equipe Kato",k4p:"Tóquio, Kyoto e Osaka com guias da equipe, além do roteiro de sempre.",k4a:"Templos, comida e cultura",k4b:"Sem pressa",consulta:"Valor sob consulta",
+rev_eb:"Quem já foi",rev_h:"Contado por quem <em>viveu.</em>",rev_g:"avaliações no Google",r1:"Ele respeitou meu ritmo o tempo todo, sem pressa.",r2:"Me fizeram sentir tão segura e acolhida o tempo todo.",r3:"Valeu cada segundo do nosso tempo.",
+lang_eb:"Idiomas",lang_h:"O mundo inteiro <em>sobe com a gente.</em>",lang_p:"Guias em português, e em inglês, coreano e chinês com tradução simultânea por fone (🎧). As instruções de segurança são entregues por escrito no seu idioma.",
+res_eb:"Reserva",res_h:"Vamos planejar a <em>sua subida.</em>",res_p:"Conte quem vem e quando. Nossa equipe responde e cuida de tudo até o dia da expedição.",
+f_nome:"Nome",f_pais:"País",f_contato:"WhatsApp ou e-mail",f_pessoas:"Quantas pessoas",f_pacote:"Expedição",f_data:"Data desejada",f_msg:"Algo que devemos saber? (experiência, saúde, sonho)",f_btn:"Enviar pedido",f_ok:"Pedido recebido! (demonstração: nada foi enviado)",
+faq_h:"Perguntas frequentes",q1:"Quando dá para subir o Fuji?",a1:"As trilhas abrem de julho a 10 de setembro. Fora da temporada, fazemos o Fuji 360° e os passeios pelos arredores.",q2:"Preciso ter experiência?",a2:"Não precisa ser atleta, mas precisa de preparo. Antes da reserva, conversamos sobre a sua condição e o ritmo ideal.",q3:"E se eu não falar português?",a3:"Atendemos em inglês, coreano e chinês com tradução simultânea por fone. O briefing de segurança vem impresso no seu idioma.",q4:"O hotel está incluído?",a4:"Indicamos ryokans parceiros com onsen e vista para o Fuji. Você reserva direto pelo link, e nós cuidamos do táxi até lá.",foot:"Prévia de demonstração · não indexada"},
+en:{demo:"Preview by Métis · demo",h1:"Climb Fuji <em>with someone who knows every step.</em>",hero_p:"Guided expeditions to Mt. Fuji and across Japan, at your pace, safely, with a guide who becomes a friend.",cta:"I want to climb Fuji",
+seg_eb:"Why Kato",seg_h:"Safety and a <em>real experience.</em>",seg_p:"Fuji is beautiful and demanding. A night climb, thin air, cold at the top. With Kato, you are never alone from start to finish.",
+p1:"A real guide",p1t:"Someone who has climbed it many times picks the right trail, timing and stops for you.",p2:"At your pace",p2t:"No one is left behind. The group walks at the pace of whoever needs it.",p3:"A plan for everything",p3t:"Safety briefing before we start, the right gear, and the call to turn back if the weather changes.",
+alt_eb:"From the 5th station to the summit",alt_p:"From the Yoshida Trail 5th station, it is 1,471 meters up until you watch the sunrise above the clouds.",d1:"5th station",d2:"elevation gain",d3:"the top of Japan",
+pac_eb:"Expeditions",pac_h:"Choose your <em>adventure.</em>",k1tag:"Season · Jul to Sep",k1p:"The guided climb to the summit, with sunrise at the top.",k1a:"Guide from start to finish",k1b:"Safety briefing",k1c:"Summit certificate",
+k2tag:"Most special",k2p:"After the descent, rest at a partner ryokan with a private onsen and a view of Fuji.",k2a:"Guided climb",k2b:"Taxi to the partner ryokan",k2c:"Hotel booked through our recommended link",
+k3tag:"All year",k3p:"The best viewpoints, lakes and hidden corners of Fuji, no climbing needed.",k3a:"Personalized route",k3b:"Photos from the best angles",
+k4tag:"With the Kato team",k4p:"Tokyo, Kyoto and Osaka with our team's guides, beyond the usual itinerary.",k4a:"Temples, food and culture",k4b:"No rush",consulta:"Price on request",
+rev_eb:"Who has been there",rev_h:"Told by those <em>who lived it.</em>",rev_g:"Google reviews",r1:"He respected my pace the whole time, no rush. (translated)",r2:"They made me feel so safe and welcome the whole time. (translated)",r3:"Worth every second of our time. (translated)",
+lang_eb:"Languages",lang_h:"The whole world <em>climbs with us.</em>",lang_p:"Guides in Portuguese, plus English, Korean and Chinese with real-time translation earbuds (🎧). Safety instructions are handed out in writing in your language.",
+res_eb:"Booking",res_h:"Let's plan <em>your climb.</em>",res_p:"Tell us who is coming and when. Our team replies and takes care of everything until expedition day.",
+f_nome:"Name",f_pais:"Country",f_contato:"WhatsApp or email",f_pessoas:"Number of people",f_pacote:"Expedition",f_data:"Preferred date",f_msg:"Anything we should know? (experience, health, dream)",f_btn:"Send request",f_ok:"Request received! (demo: nothing was sent)",
+faq_h:"FAQ",q1:"When can I climb Fuji?",a1:"Trails open from July to September 10. Off-season, we run Fuji 360° and tours around the area.",q2:"Do I need experience?",a2:"You don't need to be an athlete, but you need to be prepared. Before booking, we talk about your condition and the right pace.",q3:"What if I don't speak Portuguese?",a3:"We assist in English, Korean and Chinese with real-time translation earbuds. The safety briefing comes printed in your language.",q4:"Is the hotel included?",a4:"We recommend partner ryokans with onsen and a view of Fuji. You book directly through the link, and we arrange the taxi there.",foot:"Demo preview · not indexed"},
+ko:{demo:"Métis 제작 미리보기 · 데모",h1:"후지산, <em>모든 걸음을 아는 가이드와 함께.</em>",hero_p:"후지산과 일본 곳곳을 여러분의 속도에 맞춰 안전하게. 친구가 되는 가이드와 함께하는 원정.",cta:"후지산에 오르고 싶어요",
+seg_eb:"왜 Kato인가",seg_h:"안전, 그리고 <em>진짜 경험.</em>",seg_p:"후지산은 아름답지만 쉽지 않습니다. 밤샘 등반, 희박한 공기, 정상의 추위. Kato와 함께라면 처음부터 끝까지 혼자가 아닙니다.",
+p1:"진짜 가이드",p1t:"수없이 올라 본 가이드가 맞는 코스, 시간, 휴식 지점을 골라 드립니다.",p2:"나의 속도로",p2t:"아무도 뒤처지지 않습니다. 그룹은 필요한 사람의 속도에 맞춥니다.",p3:"모든 상황에 대비",p3t:"출발 전 안전 브리핑, 알맞은 장비, 날씨가 바뀌면 하산 결정까지.",
+alt_eb:"5합목에서 정상까지",alt_p:"요시다 루트 5합목에서 출발해 1,471m를 올라 구름 위로 떠오르는 일출을 만납니다.",d1:"5합목",d2:"상승 고도",d3:"일본의 정상",
+pac_eb:"원정",pac_h:"나만의 <em>모험을 고르세요.</em>",k1tag:"시즌 · 7월~9월",k1p:"정상까지 가이드 동행 등반, 정상에서 맞는 일출.",k1a:"처음부터 끝까지 가이드 동행",k1b:"안전 브리핑",k1c:"정상 등정 증명서",
+k2tag:"가장 특별한",k2p:"하산 후 후지산이 보이는 전용 온천이 있는 제휴 료칸에서 휴식.",k2a:"가이드 동행 등반",k2b:"제휴 료칸까지 택시",k2c:"추천 링크로 호텔 예약",
+k3tag:"연중",k3p:"오르지 않고도 즐기는 후지산 최고의 전망대와 호수.",k3a:"맞춤 일정",k3b:"최고의 각도로 사진",
+k4tag:"Kato 팀과 함께",k4p:"도쿄, 교토, 오사카를 팀 가이드와 함께, 흔한 일정 그 이상으로.",k4a:"사찰, 음식, 문화",k4b:"여유롭게",consulta:"가격 문의",
+rev_eb:"다녀온 분들",rev_h:"직접 <em>경험한 이야기.</em>",rev_g:"Google 리뷰",r1:"처음부터 끝까지 제 속도를 존중해 주었어요. (번역)",r2:"내내 안전하고 따뜻하게 느끼게 해 주었어요. (번역)",r3:"우리 시간의 매 순간이 가치 있었어요. (번역)",
+lang_eb:"언어",lang_h:"전 세계가 <em>함께 오릅니다.</em>",lang_p:"포르투갈어 가이드, 그리고 영어·한국어·중국어는 실시간 번역 이어폰(🎧)으로 안내합니다. 안전 수칙은 여러분의 언어로 인쇄해 드립니다.",
+res_eb:"예약",res_h:"<em>나의 등반</em>을 계획해요.",res_p:"누가, 언제 오시는지 알려 주세요. 팀이 답변드리고 원정 당일까지 모두 챙겨 드립니다.",
+f_nome:"이름",f_pais:"국가",f_contato:"WhatsApp 또는 이메일",f_pessoas:"인원",f_pacote:"원정",f_data:"희망 날짜",f_msg:"알려 주실 내용이 있나요? (경험, 건강, 꿈)",f_btn:"요청 보내기",f_ok:"요청이 접수되었습니다! (데모: 실제로 전송되지 않음)",
+faq_h:"자주 묻는 질문",q1:"언제 후지산에 오를 수 있나요?",a1:"등산로는 7월부터 9월 10일까지 열립니다. 비시즌에는 후지 360°와 주변 투어를 진행합니다.",q2:"경험이 필요한가요?",a2:"운동선수일 필요는 없지만 준비는 필요합니다. 예약 전에 컨디션과 알맞은 속도를 함께 이야기합니다.",q3:"포르투갈어를 못 해도 되나요?",a3:"영어·한국어·중국어는 실시간 번역 이어폰으로 안내합니다. 안전 브리핑은 여러분의 언어로 인쇄해 드립니다.",q4:"호텔이 포함되나요?",a4:"온천과 후지산 전망이 있는 제휴 료칸을 추천합니다. 링크로 직접 예약하시면 택시는 저희가 준비합니다.",foot:"데모 미리보기 · 검색 비노출"},
+zh:{demo:"Métis 製作預覽 · 示範",h1:"登富士山，<em>跟著熟悉每一步的嚮導。</em>",hero_p:"富士山與日本各地的嚮導探險，依你的步調，安全前行，還有一位會成為朋友的嚮導。",cta:"我想登富士山",
+seg_eb:"為什麼選擇 Kato",seg_h:"安全，以及<em>真實的體驗。</em>",seg_p:"富士山美麗卻不輕鬆。夜間登山、稀薄空氣、山頂的寒冷。和 Kato 一起，從頭到尾都有人陪伴。",
+p1:"真正的嚮導",p1t:"登頂過無數次的嚮導，為你選擇合適的路線、時間與休息點。",p2:"依你的步調",p2t:"沒有人會被落下。隊伍配合需要的人的速度前進。",p3:"萬全準備",p3t:"出發前安全說明、合適的裝備，天候轉變時果斷下山。",
+alt_eb:"從五合目到山頂",alt_p:"從吉田路線五合目出發，向上 1,471 公尺，在雲海之上迎接日出。",d1:"五合目",d2:"爬升高度",d3:"日本之巔",
+pac_eb:"探險行程",pac_h:"選擇你的<em>冒險。</em>",k1tag:"季節 · 7月至9月",k1p:"嚮導陪同登頂，在山頂迎接日出。",k1a:"嚮導全程陪同",k1b:"安全說明",k1c:"登頂證書",
+k2tag:"最特別",k2p:"下山後，在合作旅館享受可眺望富士山的私人溫泉。",k2a:"嚮導陪同登山",k2b:"搭計程車前往合作旅館",k2c:"透過推薦連結預訂飯店",
+k3tag:"全年",k3p:"不用登山，也能看遍富士山最美的展望台與湖泊。",k3a:"客製化行程",k3b:"最佳角度拍照",
+k4tag:"Kato 團隊",k4p:"東京、京都、大阪，由團隊嚮導帶你走出一般行程。",k4a:"寺廟、美食與文化",k4b:"不趕行程",consulta:"價格請洽詢",
+rev_eb:"去過的人",rev_h:"由<em>親身經歷的人</em>訴說。",rev_g:"Google 評價",r1:"他始終尊重我的步調，從不催促。（翻譯）",r2:"讓我全程都感到安全又溫暖。（翻譯）",r3:"值得我們每一秒的時間。（翻譯）",
+lang_eb:"語言",lang_h:"全世界<em>和我們一起登山。</em>",lang_p:"嚮導使用葡萄牙語，英語、韓語、中文透過即時翻譯耳機（🎧）溝通。安全須知以你的語言印製提供。",
+res_eb:"預約",res_h:"一起規劃<em>你的登山。</em>",res_p:"告訴我們誰要來、什麼時候來。團隊會回覆並打點一切，直到探險當天。",
+f_nome:"姓名",f_pais:"國家",f_contato:"WhatsApp 或 Email",f_pessoas:"人數",f_pacote:"行程",f_data:"希望日期",f_msg:"有什麼需要我們知道的嗎？（經驗、健康、夢想）",f_btn:"送出申請",f_ok:"已收到申請！（示範：實際未送出）",
+faq_h:"常見問題",q1:"什麼時候可以登富士山？",a1:"登山道於 7 月至 9 月 10 日開放。非登山季節，我們提供富士 360° 與周邊行程。",q2:"需要登山經驗嗎？",a2:"不需要是運動員，但需要準備。預約前，我們會先了解你的狀況與適合的步調。",q3:"不會說葡萄牙語可以嗎？",a3:"英語、韓語與中文透過即時翻譯耳機溝通。安全說明會以你的語言印製。",q4:"有包含住宿嗎？",a4:"我們推薦設有溫泉、可眺望富士山的合作旅館。你透過連結直接預訂，我們安排計程車前往。",foot:"示範預覽 · 不公開索引"}};
+const htmlLang={pt:"pt-BR",en:"en",ko:"ko",zh:"zh-Hant"};
+function setL(l){const d=T[l];document.documentElement.lang=htmlLang[l];document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(d[k]!=null)e.innerHTML=d[k]});document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('kato-l',l)}catch(e){}}
+document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+let ini='pt';try{const s=localStorage.getItem('kato-l');if(s&&T[s])ini=s;else{const n=(navigator.language||'').slice(0,2);if(n==='ko')ini='ko';else if(n==='zh')ini='zh';else if(n==='en'||n==='de')ini='en'}}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');if(q&&T[q])ini=q;setL(ini);
+/* parallax */
+const cams=[...document.querySelectorAll('.camada')];const topo=document.getElementById('topo');
+addEventListener('scroll',()=>{const y=scrollY;cams.forEach(c=>c.style.transform='translateY('+(y*c.dataset.v)+'px)');topo.classList.toggle('solid',y>60)},{passive:true});
+/* revelar + contador */
+let contou=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.id==='perfil'&&!contou){contou=true;const el=document.getElementById('cont');const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/3000);el.textContent=Math.round(2305+(3776-2305)*(1-Math.pow(1-p,3))).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(f)})(t0)}}}),{threshold:.25});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+</script>
+</body>
+</html>
